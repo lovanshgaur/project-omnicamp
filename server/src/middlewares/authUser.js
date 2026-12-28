@@ -1,5 +1,5 @@
 const authUser = (req, res, next) => {
-  isAuth = true;
+  isAuth = false;
   if (!isAuth) {
     return res.status(403).json({ Error: "Not Authorized" });
   }

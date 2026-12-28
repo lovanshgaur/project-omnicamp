@@ -4,14 +4,23 @@ const app = express();
 
 const PORT = 1603;
 const assetsPath = path.join(__dirname, "../../assets");
-console.log(assetsPath);
 app.use("/assets", express.static(assetsPath));
+app.use(express.json()); // use json data in app
+
+// const reqTime = function (req, res, next) {
+//   req.requestTime = Date.now();
+//   next();
+// };
+// app.use(reqTime);
 
 app.get("/", (req, res) => {
-  res.send("OmniCamp TrailHead Starts Here!!");
+  let responseText = "OmniCamp TrailHead Starts Here!!";
+  res.send(responseText);
 });
 app.post("/", (req, res) => {
-    res.send("Sent Post at OmniCamp TrailHead")
+  let body = req.body;
+
+  res.status(200).json({ message: "Data Received", body });
 });
 app.listen(PORT, () => {
   console.log(`OmniCamp TrailHead init at: ${PORT}`);
